@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <!-- यह लाइन फोन में स्क्रीन और फॉन्ट को बड़ा और एकदम फिट रखेगी -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Cyber & Network Hub</title>
+    <style>
+        /* GitHub Dark Theme Colors */
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: #161b22;
+            padding: 15px 20px;
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid #30363d;
+            overflow-x: auto;
+        }
+        .navbar h2 {
+            margin: 0;
+            color: #f0f6fc;
+            font-size: 18px;
+            margin-right: 20px;
+        }
+        .tab-btn {
+            background: transparent;
+            color: #c9d1d9;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background-color: #21262d;
+            color: #58a6ff;
+        }
+        /* Main Content Box */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+        }
+        .tab-content {
+            display: none;
+            line-height: 1.6;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        h1, h3 {
+            color: #58a6ff;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 8px;
+        }
+        .box {
+            background-color: #161b22;
+            padding: 15px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #6e768166;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #ff7b72;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <h2>🛡️ CyberHub</h2>
+        <button class="tab-btn active" onclick="openTab('home')">Home</button>
+        <button class="tab-btn" onclick="openTab('networking')">Networking</button>
+        <button class="tab-btn" onclick="openTab('linux')">Kali Linux</button>
+        <button class="tab-btn" onclick="openTab('tools')">All Tools</button>
+    </div>
+
+    <!-- Container for all content -->
+    <div class="container">
+        
+        <!-- Home Section -->
+        <div id="home" class="tab-content active">
+            <h1>Welcome to the Command Center</h1>
+            <p>यह एक एडवांस साइबर सिक्योरिटी और नेटवर्किंग गाइड है। ऊपर दिए गए मेनू से आप लिनक्स कमांड्स, नेटवर्किंग प्रोटोकॉल और हैकिंग टूल्स के बारे में पढ़ सकते हैं।</p>
+            <div class="box">
+                <h3>System Status:</h3>
+                <p>🟢 All systems are online and running smoothly. Ready to learn!</p>
+            </div>
+        </div>
+
+        <!-- Networking Section -->
+        <div id="networking" class="tab-content">
+            <h1>Networking Fundamentals</h1>
+            <div class="box">
+                <h3>1. IP & MAC Address</h3>
+                <p>हर डिवाइस की इंटरनेट पर एक पहचान होती है जिसे IP Address कहते हैं। MAC address हार्डवेयर की परमानेंट पहचान होती है।</p>
+            </div>
+            <div class="box">
+                <h3>2. Nmap (Network Mapper)</h3>
+                <p>यह नेटवर्क में छिपी हुई डिवाइस और खुले हुए पोर्ट्स को स्कैन करने का सबसे ताकतवर टूल है।</p>
+                <p><strong>Basic Scan:</strong> <code>nmap 192.168.1.1</code></p>
+            </div>
+        </div>
+
+        <!-- Linux Section -->
+        <div id="linux" class="tab-content">
+            <h1>Kali Linux Basics</h1>
+            <div class="box">
+                <h3>Terminal Commands</h3>
+                <ul>
+                    <li><code>ls</code> - फोल्डर के अंदर की फाइलें देखने के लिए</li>
+                    <li><code>cd</code> - किसी डायरेक्टरी (फोल्डर) में जाने के लिए</li>
+                    <li><code>sudo</code> - एडमिन पावर (Root permissions) के साथ कमांड चलाने के लिए</li>
+                    <li><code>apt update</code> - सिस्टम को अपडेट करने के लिए</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tools Section -->
+        <div id="tools" class="tab-content">
+            <h1>Security Tools Directory</h1>
+            <div class="box">
+                <h3>Wireshark</h3>
+                <p>नेटवर्क के अंदर जा रहे डेटा (Packets) को पकड़ने और एनालाइज करने के लिए इस्तेमाल होता है।</p>
+            </div>
+            <div class="box">
+                <h3>Burp Suite</h3>
+                <p>वेबसाइट्स की सिक्योरिटी चेक करने और कमज़ोरियां (Bugs) ढूंढने के लिए वेब हैकर्स की पहली पसंद।</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for switching tabs -->
+    <script>
+        function openTab(tabName) {
+            // Hide all tab content
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+            // Remove active class from all buttons
+            var buttons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            // Show the selected tab and make button active
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
